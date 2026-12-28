@@ -1,118 +1,312 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Guide débutant impression 3D — gratuit | TEILlab</title>
-<meta name="description" content="Les bases de l'impression 3D expliquées simplement : première couche, filaments, supports, spaghettis, fils, coins qui se décollent. Guide gratuit en français.">
+<title>Guide débutant impression 3D — diagnostic et simulateurs gratuits | TEILlab</title>
+<meta name="description" content="Guide débutant impression 3D interactif et gratuit : diagnostic de panne, simulateur de première couche, testeur de surplomb, choix du filament, check-list. En français.">
 <style>
-:root{--b:#1d4f91;--b2:#2f6fbf;--ok:#1f9d55;--t:#1c2733;--m:#5b6875;--bg:#f4f7fb;--w:#fff6e0}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--t);background:var(--bg);line-height:1.6;font-size:17px}
-header{background:linear-gradient(135deg,var(--b),var(--b2));color:#fff;padding:40px 20px 60px;text-align:center}
-header h1{margin:0 0 8px;font-size:clamp(26px,5vw,38px)}header p{margin:0 auto;max-width:640px;opacity:.92}
-main{max-width:820px;margin:-36px auto 40px;padding:0 14px}
-.card{background:#fff;border-radius:14px;box-shadow:0 4px 18px rgba(20,40,80,.09);padding:20px 22px;margin-bottom:16px}
-h2{margin:0 0 10px;font-size:21px;color:var(--b)}
-details{background:#fff;border-radius:12px;box-shadow:0 2px 10px rgba(20,40,80,.07);margin-bottom:10px;overflow:hidden}
-summary{cursor:pointer;padding:16px 18px;font-weight:700;font-size:18px;list-style:none;display:flex;gap:10px;align-items:center}
-summary::-webkit-details-marker{display:none}summary::after{content:"＋";margin-left:auto;color:var(--b2)}details[open] summary::after{content:"－"}
+:root{--b:#1d4f91;--b2:#2f6fbf;--ok:#1f9d55;--bad:#d64545;--mid:#e08a00;--t:#1c2733;--m:#5b6875;--bg:#f4f7fb;--line:#e3e9f1;--pla:#ff8a3d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--t);background:var(--bg);line-height:1.6;font-size:17px}
+header{background:linear-gradient(135deg,#163f78,var(--b2));color:#fff;padding:34px 18px 70px;text-align:center;position:relative;overflow:hidden}
+header h1{margin:6px 0 6px;font-size:clamp(26px,6vw,40px);line-height:1.15}header p{margin:0 auto;max-width:620px;opacity:.93}
+.hero{max-width:300px;margin:0 auto 4px;display:block}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+nav.toc a{color:#fff;text-decoration:none;background:#ffffff22;border:1px solid #ffffff44;border-radius:20px;padding:6px 13px;font-size:15px}
+main{max-width:860px;margin:-46px auto 40px;padding:0 12px}
+.card{background:#fff;border-radius:16px;box-shadow:0 4px 18px rgba(20,40,80,.09);padding:20px;margin-bottom:16px}
+h2{margin:0 0 6px;font-size:23px;color:var(--b)}.sub{color:var(--m);margin:0 0 14px;font-size:15px}
+h3{margin:14px 0 6px;font-size:18px}
+.pill{display:inline-block;background:#eaf1fb;color:var(--b);border-radius:20px;padding:2px 10px;font-size:13px;font-weight:700;margin-bottom:6px}
+/* diagnostic */
+.sym{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.sym button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px 8px;font:inherit;font-size:15px;cursor:pointer;text-align:center;color:var(--t)}
+.sym button .e{font-size:28px;display:block}.sym button.on{border-color:var(--b2);background:#eaf1fb}
+#diag{margin-top:14px}.step{border-left:4px solid var(--b2);background:#f7faff;border-radius:10px;padding:12px 14px}
+.step .k{font-size:13px;color:var(--m);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.step h4{margin:4px 0 6px;font-size:18px}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}
+.b-ok{background:var(--ok);color:#fff}.b-no{background:#eef2f7;color:var(--t)}.b-go{background:var(--b2);color:#fff;text-decoration:none;display:inline-block}
+.prog{height:6px;background:var(--line);border-radius:4px;margin-bottom:10px;overflow:hidden}.prog i{display:block;height:100%;background:var(--b2);transition:width .3s}
+.win{background:#e9f7ef;border-left:4px solid var(--ok);border-radius:10px;padding:12px 14px}
+/* sims */
+.sim svg{width:100%;height:auto;background:#fbfcfe;border:1px solid var(--line);border-radius:12px}
+input[type=range]{width:100%;accent-color:var(--b2);height:30px}
+.verdict{font-weight:800;font-size:18px;margin-top:6px}.v-ok{color:var(--ok)}.v-mid{color:var(--mid)}.v-bad{color:var(--bad)}
+.lab{display:flex;justify-content:space-between;color:var(--m);font-size:13px}
+/* quiz */
+.q{margin:10px 0}.q b{display:block;margin-bottom:6px}.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts label{border:2px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:15px}
+.opts input{display:none}.opts input:checked+span{color:var(--b);font-weight:700}.opts label:has(input:checked){border-color:var(--b2);background:#eaf1fb}
+#reco{margin-top:12px}
+.fil{display:flex;gap:14px;align-items:center;background:#f7faff;border-radius:12px;padding:12px}
+.spool{flex:0 0 64px}
+/* checklist */
+.chk label{display:flex;gap:12px;align-items:flex-start;padding:10px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.chk input{width:22px;height:22px;margin-top:2px;accent-color:var(--ok);flex:0 0 22px}
+.chk input:checked+span{color:var(--m);text-decoration:line-through}
+.score{font-weight:800;color:var(--ok)}
+/* fiches */
+details{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(20,40,80,.07);margin-bottom:10px;overflow:hidden}
+summary{cursor:pointer;padding:15px 16px;font-weight:700;font-size:17px;list-style:none;display:flex;gap:10px;align-items:center}
+summary::-webkit-details-marker{display:none}summary::after{content:"＋";margin-left:auto;color:var(--b2);font-size:20px}details[open] summary::after{content:"－"}
 .n{background:var(--b2);color:#fff;border-radius:50%;min-width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;font-size:15px}
-.c{padding:0 18px 16px}.c p{margin:6px 0}.c ul{margin:6px 0;padding-left:22px}.c li{margin:4px 0}
+.c{padding:0 16px 16px}.c p{margin:6px 0}.c ul{margin:6px 0;padding-left:22px}.c li{margin:4px 0}.c svg{width:100%;height:auto;max-width:560px;display:block;margin:8px auto}
 .tip{background:#e9f7ef;border-left:5px solid var(--ok);padding:10px 12px;border-radius:8px;margin-top:8px}
-.warn{background:var(--w);border-left:5px solid #f0a500;padding:10px 12px;border-radius:8px;margin-top:8px}
-table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:8px;border-bottom:1px solid #e5eaf0;text-align:left;vertical-align:top}th{background:var(--bg)}
-.btn{display:inline-block;background:var(--ok);color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px}
-dl{margin:0}dt{font-weight:700;margin-top:8px}dd{margin:2px 0 0 0;color:var(--m)}
+.warn{background:#fff6e0;border-left:5px solid #f0a500;padding:10px 12px;border-radius:8px;margin-top:8px}
+.myth{display:grid;gap:10px}.myth div{border:1px solid var(--line);border-radius:12px;padding:12px}
+.myth .x{color:var(--bad);font-weight:800}.myth .v{color:var(--ok);font-weight:800}
+dl{margin:0;display:grid;grid-template-columns:1fr;gap:4px}dt{font-weight:700;margin-top:8px}dd{margin:0;color:var(--m)}
+.cta{text-align:center;background:linear-gradient(135deg,#163f78,var(--b2));color:#fff}.cta h2{color:#fff}.cta .b-ok{text-decoration:none;display:inline-block;margin-top:6px}
+.print{float:right;margin-top:-4px}
 footer{text-align:center;color:var(--m);font-size:14px;padding:0 16px 30px}a{color:var(--b2)}
+@media print{header nav,.no-print,.sim,.sym,#diag,.cta,#quiz{display:none!important}body{background:#fff;font-size:12pt}.card,details{box-shadow:none;border:1px solid #ccc;break-inside:avoid}details>*{display:block}summary::after{content:""}main{margin-top:0}header{padding:14px;background:#163f78!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
-<header><h1>🧑‍🔧 Guide débutant impression 3D</h1><p>Les bases pour réussir tes premières impressions, sans jargon. Gratuit, en français, à lire en 10 minutes.</p></header>
+
+<header>
+<svg class="hero" viewBox="0 0 300 150" aria-hidden="true">
+ <rect x="40" y="14" width="220" height="10" rx="4" fill="#ffffff55"/><rect x="40" y="14" width="10" height="120" rx="4" fill="#ffffff55"/><rect x="250" y="14" width="10" height="120" rx="4" fill="#ffffff55"/>
+ <g id="headg"><rect x="128" y="24" width="44" height="28" rx="6" fill="#fff"/><polygon points="143,52 157,52 150,62" fill="#ffd27a"/></g>
+ <rect x="70" y="124" width="160" height="8" rx="3" fill="#ffffffaa"/>
+ <g fill="var(--pla)"><rect x="118" y="114" width="64" height="10" rx="2"/><rect x="122" y="104" width="56" height="10" rx="2" opacity=".93"/><rect x="126" y="94" width="48" height="10" rx="2" opacity=".86"/><rect x="132" y="84" width="36" height="10" rx="2" opacity=".8"/><rect x="140" y="74" width="20" height="10" rx="2" opacity=".74"/></g>
+ <circle cx="150" cy="64" r="2.5" fill="#ffd27a"><animate attributeName="opacity" values="1;.2;1" dur="1.2s" repeatCount="indefinite"/></circle>
+</svg>
+<h1>Guide débutant<br>impression 3D</h1>
+<p>Pas juste un article : un <b>diagnostic de panne</b>, des <b>simulateurs</b> pour comprendre en jouant, et une <b>check-list</b> à cocher. Gratuit, en français.</p>
+<nav class="toc"><a href="#diagnostic">🩺 Diagnostic</a><a href="#couche">📏 Première couche</a><a href="#surplomb">📐 Surplombs</a><a href="#filament">🧵 Quel filament</a><a href="#checklist">✅ Check-list</a><a href="#fiches">📚 Les 10 bases</a></nav>
+</header>
+
 <main>
 
-<section class="card"><h2>Comment lire ce guide</h2>
-<p>Chaque point se déplie quand tu appuies dessus. Si tu débutes, lis-les dans l'ordre : <b>la plupart des problèmes viennent des points 1 à 3</b>. Si tu as un souci précis (spaghettis, fils, coins qui se soulèvent), va directement au point qui en parle.</p></section>
+<!-- DIAGNOSTIC -->
+<section class="card" id="diagnostic"><span class="pill">Outil interactif</span>
+<h2>🩺 Diagnostic express</h2><p class="sub">Choisis ce que tu vois. Je te propose les solutions <b>de la plus probable à la plus rare</b>, une par une : tu essaies, et tu me dis si ça a marché.</p>
+<div class="sym" id="sym"></div><div id="diag"></div></section>
+
+<!-- PREMIERE COUCHE -->
+<section class="card sim" id="couche"><span class="pill">Simulateur</span>
+<h2>📏 La première couche, vue en coupe</h2><p class="sub">Déplace le curseur pour changer la distance entre la buse et le plateau. Regarde comment le filament se dépose.</p>
+<svg id="svgCouche" viewBox="0 0 520 210"></svg>
+<input type="range" id="zr" min="0" max="100" value="50" aria-label="Distance buse-plateau">
+<div class="lab"><span>Buse trop près</span><span>Parfait</span><span>Buse trop loin</span></div>
+<div class="verdict" id="zv"></div><p id="zt" style="margin:4px 0 0"></p></section>
+
+<!-- SURPLOMB -->
+<section class="card sim" id="surplomb"><span class="pill">Simulateur</span>
+<h2>📐 Surplomb : faut-il des supports ?</h2><p class="sub">Chaque couche doit s'appuyer un peu sur celle d'en dessous. Incline la paroi et regarde quand elle commence à « tomber dans le vide ».</p>
+<svg id="svgOv" viewBox="0 0 520 240"></svg>
+<input type="range" id="ar" min="0" max="85" value="30" aria-label="Angle du surplomb">
+<div class="lab"><span>0° (droit)</span><span>45°</span><span>85° (presque à plat)</span></div>
+<div class="verdict" id="av"></div><p id="at" style="margin:4px 0 0"></p></section>
+
+<!-- FILAMENT -->
+<section class="card" id="filament"><span class="pill">Outil interactif</span>
+<h2>🧵 Quel filament pour ta pièce ?</h2><p class="sub">Trois questions, une recommandation.</p>
+<form id="quiz">
+<div class="q"><b>1. La pièce va où ?</b><div class="opts">
+<label><input type="radio" name="q1" value="int" checked><span>À l'intérieur</span></label>
+<label><input type="radio" name="q1" value="chaud"><span>Au chaud (voiture, près d'une source de chaleur)</span></label>
+<label><input type="radio" name="q1" value="ext"><span>Dehors, au soleil</span></label></div></div>
+<div class="q"><b>2. Elle doit être…</b><div class="opts">
+<label><input type="radio" name="q2" value="deco" checked><span>Juste jolie (déco, figurine)</span></label>
+<label><input type="radio" name="q2" value="solide"><span>Solide, utile</span></label>
+<label><input type="radio" name="q2" value="souple"><span>Souple, qui se plie</span></label></div></div>
+<div class="q"><b>3. Ton imprimante est…</b><div class="opts">
+<label><input type="radio" name="q3" value="ouverte" checked><span>Ouverte</span></label>
+<label><input type="radio" name="q3" value="fermee"><span>Fermée (caisson)</span></label></div></div>
+</form><div id="reco"></div></section>
+
+<!-- CHECKLIST -->
+<section class="card chk" id="checklist"><span class="pill">À cocher</span>
+<button class="btn b-no print no-print" onclick="window.print()">🖨️ Imprimer la fiche</button>
+<h2>✅ Avant chaque impression</h2><p class="sub">Les 8 réflexes qui évitent la plupart des ratés. Tes coches restent enregistrées sur cet appareil.</p>
+<div id="chk"></div><p class="no-print" style="margin:10px 0 0">Prêt : <span class="score" id="sc">0/8</span> · <a href="#" id="rz">tout décocher</a></p></section>
+
+<!-- MYTHES -->
+<section class="card"><span class="pill">Vrai ou faux</span><h2>🤔 Les idées reçues</h2><div class="myth">
+<div><span class="x">FAUX</span> — « Plus de remplissage, c'est toujours plus solide. » <br>La solidité vient surtout des <b>parois</b> (contours). Ajouter une ou deux parois renforce souvent plus qu'augmenter le remplissage, et consomme moins de filament.</div>
+<div><span class="x">FAUX</span> — « Si ça ne colle pas, je mets plus de colle. » <br>Le plus souvent, le plateau est simplement <b>gras</b> ou la première couche est mal réglée. Commence par nettoyer (point 1).</div>
+<div><span class="v">VRAI</span> — « Une bobine neuve peut déjà être humide. » <br>Selon le stockage, oui. Si une bobine neuve crépite ou fait des fils, sèche-la.</div>
+<div><span class="x">FAUX</span> — « Pour réussir, il faut changer plein de réglages. » <br>Les profils du slicer pour ton imprimante et ton filament sont déjà bons. On change <b>un seul réglage à la fois</b>.</div>
+</div></section>
+
+<!-- FICHES -->
+<section id="fiches"><h2 style="margin:22px 4px 10px">📚 Les 10 bases, en détail</h2>
 
 <details open><summary><span class="n">1</span>Un plateau propre, c'est la moitié du travail</summary><div class="c">
-<p>La première cause des impressions qui se décollent, c'est un plateau gras. Le simple fait de le toucher avec les doigts suffit à laisser des traces.</p>
-<ul><li>Nettoie le plateau à l'<b>eau chaude avec un peu de liquide vaisselle</b>, rince et sèche bien. Ou passe de l'alcool isopropylique entre deux impressions.</li>
-<li>Après ça, <b>attrape le plateau par les bords</b> seulement.</li>
-<li>Vérifie quel type de plateau tu as (lisse, texturé, PEI…) : certains filaments accrochent mieux sur l'un que sur l'autre. La notice de ton imprimante l'indique.</li></ul>
-<div class="tip">💡 Ta pièce décolle en plein milieu de l'impression ? Avant de changer un réglage, nettoie le plateau et réessaie.</div></div></details>
+<svg viewBox="0 0 520 120" aria-label="Plateau gras contre plateau propre"><rect x="10" y="80" width="230" height="14" rx="3" fill="#b8c3d1"/><g fill="#d8c27a" opacity=".7"><ellipse cx="70" cy="80" rx="22" ry="4"/><ellipse cx="150" cy="80" rx="16" ry="3"/><ellipse cx="205" cy="80" rx="12" ry="3"/></g><path d="M60 78 q35 -22 110 -6" stroke="var(--pla)" stroke-width="8" fill="none" stroke-linecap="round"/><text x="125" y="40" text-anchor="middle" font-size="15" fill="var(--bad)" font-weight="700">✗ gras : ça se décolle</text><rect x="280" y="80" width="230" height="14" rx="3" fill="#b8c3d1"/><rect x="310" y="72" width="170" height="8" rx="3" fill="var(--pla)"/><text x="395" y="40" text-anchor="middle" font-size="15" fill="var(--ok)" font-weight="700">✓ propre : ça accroche</text><text x="125" y="114" text-anchor="middle" font-size="12" fill="#5b6875">traces de doigts</text><text x="395" y="114" text-anchor="middle" font-size="12" fill="#5b6875">eau + liquide vaisselle</text></svg>
+<ul><li>Nettoie à l'<b>eau chaude avec un peu de liquide vaisselle</b>, rince, sèche. Entre deux impressions, un coup d'alcool isopropylique suffit.</li>
+<li>Ensuite, <b>tiens le plateau par les bords</b> : le gras des doigts suffit à faire décoller une pièce.</li>
+<li>Vérifie le type de plateau (lisse, texturé, PEI…) dans la notice : chaque filament a ses préférences.</li></ul>
+<div class="tip">💡 Pièce qui décolle ? Nettoie avant de toucher au moindre réglage.</div></div></details>
 
 <details><summary><span class="n">2</span>Regarde ta première couche</summary><div class="c">
-<p>Si la première couche est ratée, tout le reste le sera. Reste devant l'imprimante pendant les premières minutes :</p>
-<ul><li><b>Bonne première couche</b> : des lignes bien écrasées, collées entre elles, sans trous.</li>
-<li><b>Trop haute</b> : des lignes rondes, séparées, qui se décollent facilement → la buse est trop loin du plateau.</li>
-<li><b>Trop basse</b> : surface rugueuse, transparente ou buse qui racle → la buse est trop près.</li></ul>
-<p>Beaucoup d'imprimantes récentes calibrent toutes seules. Sur les autres, il faut régler le nivellement et le « Z-offset » (la hauteur de départ de la buse) en suivant la notice.</p>
-<div class="tip">💡 Imprime un carré d'une seule couche pour vérifier : c'est rapide et ça montre tout de suite le problème.</div></div></details>
+<p>Si elle est ratée, tout le reste le sera. Reste devant l'imprimante les premières minutes, et compare avec le <a href="#couche">simulateur de première couche</a> plus haut.</p>
+<ul><li><b>Bonne</b> : lignes bien écrasées, collées entre elles, sans trous.</li><li><b>Trop haute</b> : lignes rondes, séparées, qui se décollent.</li><li><b>Trop basse</b> : surface rugueuse ou transparente, buse qui racle.</li></ul>
+<p>Beaucoup d'imprimantes récentes calibrent toutes seules. Sinon, règle le nivellement et le « Z-offset » selon la notice.</p>
+<div class="tip">💡 Imprime un carré d'une seule couche : c'est rapide et ça montre tout.</div></div></details>
 
-<details><summary><span class="n">3</span>Commence avec le bon filament : le PLA</summary><div class="c">
-<table><tr><th>Filament</th><th>Pour qui / pour quoi</th><th>Difficulté</th></tr>
-<tr><td><b>PLA</b></td><td>Le plus simple. Déco, figurines, objets du quotidien. Craint la chaleur (voiture en plein soleil).</td><td>⭐ Facile</td></tr>
-<tr><td><b>PETG</b></td><td>Plus solide et plus résistant à la chaleur que le PLA. Pièces utiles, extérieur abrité.</td><td>⭐⭐ Moyen (fait plus de fils)</td></tr>
-<tr><td><b>TPU</b></td><td>Souple, comme du caoutchouc. Coques, joints, pneus.</td><td>⭐⭐⭐ Imprimer lentement</td></tr>
-<tr><td><b>ABS / ASA</b></td><td>Résistants à la chaleur, l'ASA aussi aux UV. Pièces techniques, extérieur.</td><td>⭐⭐⭐ Imprimante fermée et pièce aérée</td></tr></table>
-<div class="tip">💡 Garde le PLA tant que tes impressions ne sont pas régulières. Change de matière quand tu maîtrises les bases, pas avant.</div></div></details>
+<details><summary><span class="n">3</span>Commence avec le PLA</summary><div class="c">
+<p>C'est le filament le plus facile. Garde-le tant que tes impressions ne sont pas régulières. Pour choisir ensuite, utilise l'outil <a href="#filament">« Quel filament ? »</a>.</p>
+<div class="warn">⚠️ Le PLA ramollit à la chaleur : une pièce en PLA laissée en plein soleil derrière une vitre de voiture peut se déformer.</div></div></details>
 
 <details><summary><span class="n">4</span>Utilise les profils tout prêts du slicer</summary><div class="c">
-<p>Le <b>slicer</b> (Bambu Studio, Orca Slicer, PrusaSlicer, Cura…) transforme ton modèle 3D en instructions pour l'imprimante. Il propose des profils déjà réglés pour ton imprimante et ton filament.</p>
-<ul><li>Choisis le profil de <b>ton imprimante</b> et de <b>ta marque de filament</b> (ou « générique » si elle n'est pas dans la liste).</li>
-<li>Au début, ne change qu'<b>un seul réglage à la fois</b>. Sinon tu ne sauras jamais lequel a réglé (ou causé) le problème.</li>
-<li>Les réglages à connaître en premier : hauteur de couche, remplissage (%), supports, bordure (« brim »).</li></ul></div></details>
+<p>Le <b>slicer</b> (Bambu Studio, Orca Slicer, PrusaSlicer, Cura…) transforme ton modèle en instructions pour l'imprimante.</p>
+<ul><li>Choisis le profil de <b>ton imprimante</b> et de <b>ton filament</b> (« générique » si ta marque n'y est pas).</li><li>Ne change qu'<b>un seul réglage à la fois</b>, sinon impossible de savoir lequel a joué.</li><li>À connaître en premier : hauteur de couche, remplissage, parois, supports, bordure (brim).</li></ul></div></details>
 
-<details><summary><span class="n">5</span>Bien orienter la pièce et les supports</summary><div class="c">
-<p>L'imprimante pose chaque couche sur la précédente. Elle ne peut pas imprimer dans le vide.</p>
-<ul><li>Une pente jusqu'à environ <b>45°</b> s'imprime en général sans support. Au-delà, ou pour un plafond, il faut des supports.</li>
-<li>Avant d'ajouter des supports, essaie de <b>tourner la pièce</b> : posée sur sa face la plus large et la plus plate, elle tient mieux et demande souvent moins de supports.</li>
-<li>Une pièce haute et fine tient mal : ajoute une bordure (brim) ou couche-la si c'est possible.</li></ul></div></details>
+<details><summary><span class="n">5</span>Bien orienter la pièce</summary><div class="c">
+<svg viewBox="0 0 520 130" aria-label="Orientation d'une pièce en L"><rect x="10" y="108" width="500" height="10" rx="3" fill="#b8c3d1"/><g fill="var(--pla)"><rect x="60" y="28" width="26" height="80" rx="2"/><rect x="86" y="28" width="80" height="22" rx="2"/></g><g stroke="#9aa7b8" stroke-dasharray="4 3"><line x1="100" y1="50" x2="100" y2="108"/><line x1="125" y1="50" x2="125" y2="108"/><line x1="150" y1="50" x2="150" y2="108"/></g><text x="112" y="16" text-anchor="middle" font-size="14" fill="var(--bad)" font-weight="700">✗ supports nécessaires</text><g fill="var(--pla)"><rect x="330" y="86" width="106" height="22" rx="2"/><rect x="330" y="30" width="26" height="56" rx="2"/></g><text x="395" y="16" text-anchor="middle" font-size="14" fill="var(--ok)" font-weight="700">✓ même pièce, sans support</text></svg>
+<ul><li>Une pente jusqu'à environ <b>45°</b> passe en général sans support (voir le <a href="#surplomb">simulateur</a>).</li><li>Avant d'ajouter des supports, <b>tourne la pièce</b> : posée sur sa face la plus large, elle tient mieux et en demande moins.</li><li>Pièce haute et fine : ajoute une bordure (brim), ou couche-la si possible.</li></ul></div></details>
 
 <details><summary><span class="n">6</span>« Mon imprimante fait des spaghettis » 🍝</summary><div class="c">
-<p>Un tas de filament emmêlé veut dire que la pièce s'est <b>décollée ou renversée</b>, et que l'imprimante a continué à imprimer dans le vide.</p>
-<ul><li>Nettoie le plateau (point 1) et vérifie la première couche (point 2).</li>
-<li>Ajoute une <b>bordure (brim)</b> pour agrandir la surface collée.</li>
-<li>Vérifie l'orientation et les supports (point 5).</li>
-<li>Si ça arrive tard dans l'impression, la buse a peut-être accroché la pièce : regarde si le haut de la pièce se soulève (point 8).</li></ul></div></details>
+<p>La pièce s'est <b>décollée ou renversée</b>, et l'imprimante a continué dans le vide. Lance le <a href="#diagnostic" onclick="pick('spag')">diagnostic « spaghettis »</a> pour la marche à suivre.</p></div></details>
 
 <details><summary><span class="n">7</span>Des fils partout (stringing)</summary><div class="c">
-<p>De fins fils, comme des toiles d'araignée, entre les parties de la pièce.</p>
-<ul><li>Le filament a peut-être pris l'<b>humidité</b> : c'est la cause la plus fréquente, surtout avec le PETG et le TPU (point 9).</li>
-<li>La température est peut-être un peu trop haute : baisse de 5 °C et compare.</li>
-<li>Les réglages de « rétraction » jouent aussi, mais commence par les deux points précédents.</li></ul>
-<div class="tip">💡 Les petits fils restants s'enlèvent avec un coup rapide de briquet ou de décapeur thermique, à bonne distance.</div></div></details>
+<svg viewBox="0 0 520 120" aria-label="Fils entre deux tours"><rect x="10" y="104" width="500" height="10" rx="3" fill="#b8c3d1"/><rect x="120" y="30" width="40" height="74" rx="3" fill="var(--pla)"/><rect x="360" y="30" width="40" height="74" rx="3" fill="var(--pla)"/><g stroke="var(--pla)" stroke-width="1.3" fill="none" opacity=".85"><path d="M160 40 Q260 56 360 42"/><path d="M160 55 Q260 74 360 58"/><path d="M160 70 Q260 86 360 72"/><path d="M160 84 Q250 98 360 88"/></g><text x="260" y="22" text-anchor="middle" font-size="14" fill="#5b6875">fins fils entre les parties de la pièce</text></svg>
+<ul><li>Cause n° 1 : filament <b>humide</b>, surtout le PETG et le TPU (point 9).</li><li>Température un peu haute : baisse de 5 °C et compare.</li><li>Ensuite seulement : les réglages de « rétraction ».</li></ul>
+<div class="tip">💡 Les petits fils restants partent avec un passage rapide de briquet ou de décapeur thermique, à distance.</div></div></details>
 
 <details><summary><span class="n">8</span>Les coins qui se soulèvent (warping)</summary><div class="c">
-<p>En refroidissant, le plastique se rétracte et tire sur les coins, qui se décollent du plateau.</p>
-<ul><li>Plateau propre et première couche bien écrasée (points 1 et 2).</li>
-<li>Ajoute une <b>bordure (brim)</b>.</li>
-<li>Évite les <b>courants d'air</b> : fenêtre ouverte, ventilateur, pièce froide.</li>
-<li>Utilise la température de plateau conseillée pour ton filament.</li></ul></div></details>
+<svg viewBox="0 0 520 110" aria-label="Coins qui se soulèvent et bordure"><rect x="10" y="88" width="500" height="10" rx="3" fill="#b8c3d1"/><path d="M40 70 Q45 86 70 86 L200 86 Q225 86 230 70 L230 60 L40 60 Z" fill="var(--pla)"/><text x="135" y="40" text-anchor="middle" font-size="14" fill="var(--bad)" font-weight="700">✗ les coins se lèvent</text><rect x="300" y="84" width="200" height="4" rx="2" fill="var(--pla)" opacity=".55"/><rect x="320" y="60" width="160" height="24" rx="2" fill="var(--pla)"/><text x="400" y="40" text-anchor="middle" font-size="14" fill="var(--ok)" font-weight="700">✓ avec une bordure (brim)</text></svg>
+<ul><li>Plateau propre et première couche bien écrasée (points 1 et 2).</li><li>Ajoute une <b>bordure (brim)</b>.</li><li>Évite les <b>courants d'air</b> : fenêtre, ventilateur, pièce froide.</li><li>Utilise la température de plateau conseillée pour ton filament.</li></ul></div></details>
 
 <details><summary><span class="n">9</span>Garde ton filament au sec</summary><div class="c">
-<p>Beaucoup de filaments absorbent l'humidité de l'air. Un filament humide crépite, fait des bulles et des fils, et donne des pièces fragiles.</p>
-<ul><li>Range les bobines entamées dans une <b>boîte ou un sac hermétique avec des sachets déshydratants</b>.</li>
-<li>Si un filament fait des fils ou crépite, <b>sèche-le</b> : dans un sécheur à filament, ou selon la méthode conseillée par le fabricant.</li></ul>
-<div class="warn">⚠️ Ne sèche pas un filament au four de cuisine sans connaître précisément la bonne température : le PLA se ramollit vite et la bobine peut se déformer.</div></div></details>
+<p>Un filament humide crépite, fait des bulles et des fils, et donne des pièces plus fragiles.</p>
+<ul><li>Range les bobines entamées dans une <b>boîte hermétique avec des sachets déshydratants</b>.</li><li>Si ça crépite : <b>sèche-le</b> dans un sécheur à filament, ou selon la méthode du fabricant.</li></ul>
+<div class="warn">⚠️ Pas de four de cuisine sans connaître la bonne température : le PLA ramollit vite et la bobine peut se déformer.</div></div></details>
 
-<details><summary><span class="n">10</span>Sécurité : les bons réflexes</summary><div class="c">
-<ul><li>La <b>buse et le plateau sont brûlants</b> : ne les touche jamais pendant et juste après une impression.</li>
+<details><summary><span class="n">10</span>Sécurité : les bons réflexes</summary><div class="c"><ul>
+<li>La <b>buse et le plateau sont brûlants</b>, pendant et juste après l'impression.</li>
 <li>Au début, <b>ne laisse pas l'imprimante tourner sans surveillance</b>, et jamais la nuit tant que tu n'as pas confiance.</li>
-<li>Imprime dans une <b>pièce aérée</b>, surtout avec l'ABS et l'ASA, et pas dans une chambre où l'on dort.</li>
-<li>Garde les enfants et les animaux loin de l'imprimante en marche.</li></ul></div></details>
+<li>Imprime dans une <b>pièce aérée</b>, surtout avec l'ABS et l'ASA, et pas dans une chambre.</li>
+<li>Garde enfants et animaux loin de l'imprimante en marche.</li></ul></div></details>
+</section>
 
-<section class="card"><h2>📚 Petit vocabulaire</h2><dl>
+<section class="card"><h2>📖 Petit vocabulaire</h2><dl>
 <dt>Slicer</dt><dd>Logiciel qui découpe le modèle en couches et prépare le fichier pour l'imprimante.</dd>
 <dt>Buse</dt><dd>La petite pièce chaude par où sort le filament fondu.</dd>
-<dt>Remplissage</dt><dd>La part de l'intérieur de la pièce qui est remplie (souvent 10 à 20 %).</dd>
-<dt>Parois</dt><dd>Les contours extérieurs de la pièce. Plus de parois = pièce plus solide.</dd>
+<dt>Parois</dt><dd>Les contours de la pièce. C'est surtout elles qui font la solidité.</dd>
+<dt>Remplissage</dt><dd>La part de l'intérieur qui est remplie (souvent 10 à 20 %).</dd>
 <dt>Brim (bordure)</dt><dd>Une fine collerette autour de la pièce pour qu'elle colle mieux. Elle s'enlève après.</dd>
 <dt>Raft (radeau)</dt><dd>Un socle imprimé sous la pièce. Utile sur les plateaux difficiles, mais consomme du filament.</dd>
-<dt>Fichier tranché</dt><dd>Le fichier prêt à imprimer (.gcode ou .gcode.3mf), qui contient le temps et le poids exacts.</dd></dl></section>
+<dt>Z-offset</dt><dd>Le réglage fin de la hauteur de la buse pour la première couche.</dd>
+<dt>Fichier tranché</dt><dd>Le fichier prêt à imprimer (.gcode ou .gcode.3mf), avec le temps et le poids exacts.</dd></dl></section>
 
 <section class="card"><h2>🔎 Où trouver des modèles</h2>
-<p>Les grands sites gratuits : <b>MakerWorld</b>, <b>Printables</b> et <b>Thingiverse</b>. Ils proposent des milliers de modèles déjà testés par d'autres.</p>
-<div class="warn">⚠️ <b>Tu veux vendre tes impressions ?</b> Regarde la licence de chaque modèle. Beaucoup interdisent l'usage commercial : sans l'accord de l'auteur, tu ne peux pas vendre les objets imprimés avec ce modèle.</div></section>
+<p>Les grands sites gratuits : <b>MakerWorld</b>, <b>Printables</b> et <b>Thingiverse</b>, avec des milliers de modèles testés par d'autres.</p>
+<div class="warn">⚠️ <b>Tu veux vendre tes impressions ?</b> Regarde la licence de chaque modèle. Beaucoup interdisent l'usage commercial : sans l'accord de l'auteur, tu ne peux pas vendre les objets imprimés avec.</div></section>
 
-<section class="card" style="text-align:center"><h2>💶 Tu veux vendre ou faire des cadeaux ?</h2>
-<p>Pour savoir combien te coûte vraiment une impression (filament, électricité, usure de la machine, ton temps), essaie le <b>Calculateur 3D TEILlab</b>, gratuit, en français et hors ligne.</p>
-<a class="btn" href="./">📥 Découvrir le calculateur</a></section>
+<section class="card cta"><h2>💶 Et si tu veux vendre ou offrir ?</h2>
+<p>Pour savoir combien te coûte vraiment une impression (filament, électricité, usure, ton temps), essaie le Calculateur 3D TEILlab, gratuit, en français et hors ligne.</p>
+<a class="btn b-ok" href="./">📥 Découvrir le calculateur</a></section>
 
 </main>
-<footer>Guide gratuit proposé par TEILlab · Côme Teillard · Une question ? Pose-la en commentaire sur Facebook, j'y réponds.</footer>
+<footer>Guide gratuit créé par TEILlab · Côme Teillard · Une question ? Pose-la en commentaire sur Facebook, j'y réponds.<br>Les conseils sont généraux : suis toujours la notice de ton imprimante et de ton filament.</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- Diagnostic ---------- */
+const D={
+ spag:{e:"🍝",t:"Spaghettis",s:[
+  ["Nettoie le plateau","Eau chaude + liquide vaisselle, rince, sèche, puis ne touche plus la surface avec les doigts. C'est la cause la plus fréquente d'une pièce qui se décolle."],
+  ["Vérifie la première couche","Relance et regarde les premières minutes : les lignes doivent être écrasées et collées entre elles. Compare avec le simulateur de première couche."],
+  ["Ajoute une bordure (brim)","Dans le slicer, active la bordure : elle agrandit la surface collée au plateau."],
+  ["Change l'orientation","Pose la pièce sur sa face la plus large. Une pièce haute et fine se renverse facilement."],
+  ["Regarde si la buse accroche la pièce","Si ça arrive tard, des bords qui se soulèvent ou des supports trop fins peuvent être arrachés par la buse. Renforce les supports ou évite les zones qui se soulèvent."]]},
+ colle:{e:"🧲",t:"Ça ne colle pas",s:[
+  ["Nettoie le plateau","Eau chaude + liquide vaisselle. Le gras des doigts suffit à empêcher l'adhérence."],
+  ["Règle la première couche","Buse trop loin = lignes rondes qui ne collent pas. Relance la calibration ou ajuste le Z-offset selon la notice."],
+  ["Vérifie la température du plateau","Utilise la valeur conseillée pour ton filament (profil du slicer)."],
+  ["Vérifie le type de plateau","Certaines surfaces conviennent mal à certains filaments : regarde la notice de l'imprimante."]]},
+ fils:{e:"🕸️",t:"Fils / toiles",s:[
+  ["Sèche ton filament","L'humidité est la cause n° 1 des fils, surtout pour le PETG et le TPU. Un filament humide crépite souvent."],
+  ["Baisse la température de 5 °C","Imprime le même objet et compare. Recommence si besoin, sans sortir de la plage conseillée sur la bobine."],
+  ["Vérifie le profil de filament","Assure-toi d'utiliser le bon profil (PLA, PETG…) dans le slicer : chaque matière a ses réglages de rétraction."],
+  ["Ajuste la rétraction","En dernier : augmente un peu la rétraction, par petites étapes, en notant ce que tu changes."]]},
+ coins:{e:"📐",t:"Coins qui se lèvent",s:[
+  ["Nettoie et vérifie la première couche","Une première couche bien écrasée sur un plateau propre tient beaucoup mieux."],
+  ["Ajoute une bordure (brim)","Elle retient les coins pendant que la pièce refroidit."],
+  ["Supprime les courants d'air","Fenêtre, ventilateur, pièce froide : le refroidissement trop rapide fait tirer le plastique."],
+  ["Vérifie la température du plateau","Utilise la valeur conseillée. Pour l'ABS et l'ASA, une imprimante fermée aide beaucoup."]]},
+ decal:{e:"↔️",t:"Couches décalées",s:[
+  ["Regarde si la buse a heurté la pièce","Un bord qui se soulève ou un support peut bloquer la buse et faire « sauter » un moteur."],
+  ["Vérifie que rien ne gêne","Câble, bobine, objet près de l'imprimante : le plateau ou la tête doivent bouger librement."],
+  ["Vérifie la tension des courroies","Une courroie détendue peut sauter. Suis la notice pour le contrôle et le réglage."],
+  ["Reviens au profil d'origine","Si tu as augmenté vitesses ou accélérations, reviens aux valeurs du profil fabricant."]]},
+ trous:{e:"🕳️",t:"Trous / couches manquantes",s:[
+  ["Vérifie la bobine","Elle doit tourner librement, sans nœud ni fil coincé : un filament qui force sort mal."],
+  ["Sèche le filament","Un filament humide peut sortir de façon irrégulière."],
+  ["Vérifie le profil et la température","Le bon profil de filament, et une température dans la plage indiquée sur la bobine."],
+  ["Pense à la buse","Une buse partiellement bouchée donne des lignes fines ou manquantes. Suis la procédure de nettoyage de ta marque."]]}
+};
+let cur=null, idx=0;
+$("sym").innerHTML=Object.entries(D).map(([k,v])=>`<button type="button" id="s_${k}" onclick="pick('${k}')"><span class="e">${v.e}</span>${v.t}</button>`).join("");
+function pick(k){ cur=k; idx=0; document.querySelectorAll(".sym button").forEach(b=>b.classList.toggle("on",b.id==="s_"+k)); show(); }
+function show(){ const L=D[cur].s;
+ if(idx>=L.length){ $("diag").innerHTML=`<div class="step"><h4>Tu as tout essayé 🤔</h4><p>Le problème est peut-être plus particulier. Pose ta question dans un groupe avec une photo nette du défaut, ta marque d'imprimante et ton filament : on pourra t'aider plus précisément.</p><div class="row"><button class="btn b-no" onclick="idx=0;show()">Recommencer</button></div></div>`; return; }
+ const [h,p]=L[idx];
+ $("diag").innerHTML=`<div class="prog"><i style="width:${(idx)/L.length*100}%"></i></div><div class="step"><div class="k">Piste ${idx+1} sur ${L.length}</div><h4>${h}</h4><p style="margin:0">${p}</p><div class="row"><button class="btn b-ok" onclick="done()">✓ C'est réglé</button><button class="btn b-no" onclick="idx++;show()">Toujours pas → piste suivante</button></div></div>`; }
+function done(){ $("diag").innerHTML=`<div class="win"><b>🎉 Bravo !</b> Retiens bien cette solution : c'est souvent la même qui revient. Pense à la <a href="#checklist">check-list</a> avant chaque impression.</div>`; }
+window.pick=pick;
+
+/* ---------- Première couche ---------- */
+function drawCouche(v){ // v 0..100, 50 ideal
+ const s=$("svgCouche"); const gap=(v-50)/50; // -1..1
+ const bedY=170, n=7, w=56, x0=40; let out=`<rect x="20" y="${bedY}" width="480" height="18" rx="4" fill="#b8c3d1"/><text x="260" y="203" text-anchor="middle" font-size="12" fill="#5b6875">plateau</text>`;
+ const nozzleTip=bedY-(gap>0? 14+gap*26 : 14+gap*11);
+ for(let i=0;i<n;i++){ const cx=x0+i*w+w/2;
+  let rx, ry, cy;
+  if(gap>=0){ ry=14-gap*3; rx=26-gap*12; cy=bedY-ry - gap*0; }
+  else { ry=Math.max(3,14+gap*10); rx=Math.min(34,26-gap*9); cy=bedY-ry; }
+  out+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="var(--pla)" opacity="${gap< -0.7?0.55:1}"/>`; }
+ const nx=x0+(n-1)*w+w/2+40;
+ out+=`<g><rect x="${nx-18}" y="${nozzleTip-70}" width="36" height="46" rx="5" fill="#6b7a8c"/><polygon points="${nx-12},${nozzleTip-24} ${nx+12},${nozzleTip-24} ${nx+4},${nozzleTip} ${nx-4},${nozzleTip}" fill="#c9a227"/></g>`;
+ if(bedY-nozzleTip>12) out+=`<line x1="${nx+30}" y1="${nozzleTip}" x2="${nx+30}" y2="${bedY}" stroke="#2f6fbf" stroke-width="2" marker-end="url(#zarrow)" marker-start="url(#zarrow)"/><defs><marker id="zarrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="#2f6fbf"/></marker></defs>`;
+ s.innerHTML=out;
+ let cls,vt,tt;
+ if(v<25){cls="v-bad";vt="✗ Trop près";tt="La buse écrase trop : surface rugueuse ou transparente, lignes qui débordent, buse qui racle. Il faut remonter un peu la buse.";}
+ else if(v<40){cls="v-mid";vt="≈ Un peu trop près";tt="Ça colle très bien mais la surface peut être marquée. Remonte légèrement.";}
+ else if(v<=60){cls="v-ok";vt="✓ Parfait";tt="Lignes bien écrasées et soudées entre elles, sans trous : c'est ce que tu dois voir sur ton plateau.";}
+ else if(v<=75){cls="v-mid";vt="≈ Un peu trop loin";tt="De petits espaces entre les lignes : ça peut tenir, mais l'adhérence est faible. Rapproche légèrement la buse.";}
+ else {cls="v-bad";vt="✗ Trop loin";tt="Lignes rondes, séparées, posées sans être écrasées : elles se décollent et finissent en spaghettis. Rapproche la buse.";}
+ $("zv").className="verdict "+cls; $("zv").textContent=vt; $("zt").textContent=tt; }
+$("zr").oninput=e=>drawCouche(+e.target.value); drawCouche(50);
+
+/* ---------- Surplomb ---------- */
+function drawOv(a){ const s=$("svgOv"); const bedY=215, h=16, x0=120, w=70; const step=Math.tan(a*Math.PI/180)*h; const layers=Math.max(3,Math.min(11, step>0?Math.floor((480-x0-w)/step)+1:11));
+ let out=`<rect x="20" y="${bedY}" width="480" height="14" rx="3" fill="#b8c3d1"/>`;
+ for(let i=0;i<layers;i++){ const off=i*step, y=bedY-(i+1)*h; const prevOff=(i-1)*step;
+  const overhang=i>0? Math.min(1, step/w):0; const bad=step>w*0.62&&i>0, mid=a>45&&!bad&&i>0;
+  const sag= (a>60&&i>0)? Math.min(6,(a-60)/4):0;
+  out+=`<rect x="${x0+off}" y="${y+sag}" width="${w}" height="${h-2}" rx="3" fill="${bad?'#f0a3a3':(mid?'#ffc58a':'var(--pla)')}"/>`;
+  if(i>0){ out+=`<line x1="${x0+prevOff+w}" y1="${y+h}" x2="${x0+prevOff+w}" y2="${y+h-4}" stroke="#9aa7b8"/>`; } }
+ 
+ out+=`<path d="M${x0} ${bedY} L${x0} ${bedY-60}" stroke="#9aa7b8" stroke-dasharray="4 3"/><path d="M${x0} ${bedY-60} A60 60 0 0 1 ${x0+60*Math.sin(a*Math.PI/180)} ${bedY-60*Math.cos(a*Math.PI/180)}" stroke="#2f6fbf" fill="none" stroke-width="2" transform="translate(0,0)"/><text x="${x0-12}" y="${bedY-66}" text-anchor="end" font-size="16" font-weight="700" fill="#2f6fbf">${a}°</text>`;
+ s.innerHTML=out;
+ let cls,vt,tt;
+ if(a<=45){cls="v-ok";vt="✓ Sans support";tt="Chaque couche repose en grande partie sur la précédente. En général, ça s'imprime proprement jusqu'à environ 45°.";}
+ else if(a<=60){cls="v-mid";vt="≈ Limite";tt="Ça peut passer avec un bon refroidissement, mais le dessous sera moins beau. Teste, ou ajoute des supports.";}
+ else {cls="v-bad";vt="✗ Supports nécessaires";tt="Les couches débordent trop : le filament tombe dans le vide et s'affaisse. Active les supports, ou tourne la pièce.";}
+ $("av").className="verdict "+cls; $("av").textContent=vt; $("at").textContent=tt; }
+$("ar").oninput=e=>drawOv(+e.target.value); drawOv(30);
+
+/* ---------- Filament ---------- */
+const FIL={PLA:["#ff8a3d","Facile, plein de couleurs, idéal pour débuter et pour la déco."],PETG:["#3aa0ff","Plus solide et plus résistant à la chaleur que le PLA. Fait un peu plus de fils."],TPU:["#6fcf97","Souple comme du caoutchouc. À imprimer lentement."],ASA:["#9b8cff","Résiste à la chaleur et aux UV, pour l'extérieur. Demande une imprimante fermée et une pièce aérée."]};
+function spool(c){return `<svg class="spool" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#dfe6ee"/><circle cx="32" cy="32" r="24" fill="${c}"/><circle cx="32" cy="32" r="9" fill="#dfe6ee"/><circle cx="32" cy="32" r="4" fill="#9aa7b8"/></svg>`}
+function reco(){ const f=new FormData($("quiz")); const q1=f.get("q1"),q2=f.get("q2"),q3=f.get("q3"); let r,why,alt="";
+ if(q2==="souple"){r="TPU";why="Tu veux une pièce souple : c'est le TPU."}
+ else if(q1==="ext"){ if(q3==="fermee"){r="ASA";why="Dehors au soleil, l'ASA tient bien aux UV et à la chaleur.";alt="Le PETG est une alternative plus simple, mais il vieillit moins bien en plein soleil.";} else {r="PETG";why="Pour l'extérieur avec une imprimante ouverte, le PETG est le choix le plus raisonnable.";alt="L'ASA résiste mieux aux UV, mais il s'imprime beaucoup mieux dans une imprimante fermée.";} }
+ else if(q1==="chaud"||q2==="solide"){r="PETG";why=q1==="chaud"?"Le PLA ramollit à la chaleur (voiture au soleil) : le PETG tient mieux.":"Pour une pièce utile et solide, le PETG est un bon choix.";alt="Si la pièce reste à l'intérieur et ne chauffe pas, le PLA peut suffire avec plus de parois.";}
+ else {r="PLA";why="Pour une pièce d'intérieur décorative, le PLA est parfait et le plus facile.";}
+ $("reco").innerHTML=`<div class="fil">${spool(FIL[r][0])}<div><div style="font-size:22px;font-weight:800">${r}</div><div>${why}</div><div style="color:var(--m);font-size:15px">${FIL[r][1]}</div>${alt?`<div style="font-size:15px;margin-top:4px">💡 ${alt}</div>`:""}</div></div>`; }
+$("quiz").onchange=reco; reco();
+
+/* ---------- Check-list ---------- */
+const CL=["Plateau propre, sans traces de doigts","Bon profil d'imprimante ET de filament dans le slicer","Filament sec (il ne crépite pas)","La bobine tourne librement, sans nœud","Pièce bien orientée, supports si besoin (> 45°)","Bordure (brim) pour les pièces petites, hautes ou à coins","Je reste devant pour regarder la première couche","Pas de courant d'air autour de l'imprimante"];
+let st=store.get("teillab_guide_chk",[]);
+function renderChk(){ $("chk").innerHTML=CL.map((t,i)=>`<label><input type="checkbox" ${st[i]?"checked":""} onchange="tg(${i},this.checked)"><span>${t}</span></label>`).join(""); $("sc").textContent=st.filter(Boolean).length+"/"+CL.length+(st.filter(Boolean).length===CL.length?" 🚀 tu peux lancer !":""); }
+window.tg=(i,v)=>{st[i]=v;store.set("teillab_guide_chk",st);renderChk();};
+$("rz").onclick=e=>{e.preventDefault();st=[];store.set("teillab_guide_chk",st);renderChk();};
+renderChk();
+</script>
 </body></html>
