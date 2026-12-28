@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guide débutant impression 3D — gratuit | TEILlab</title>
+<meta name="description" content="Les bases de l'impression 3D expliquées simplement : première couche, filaments, supports, spaghettis, fils, coins qui se décollent. Guide gratuit en français.">
+<style>
+:root{--b:#1d4f91;--b2:#2f6fbf;--ok:#1f9d55;--t:#1c2733;--m:#5b6875;--bg:#f4f7fb;--w:#fff6e0}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--t);background:var(--bg);line-height:1.6;font-size:17px}
+header{background:linear-gradient(135deg,var(--b),var(--b2));color:#fff;padding:40px 20px 60px;text-align:center}
+header h1{margin:0 0 8px;font-size:clamp(26px,5vw,38px)}header p{margin:0 auto;max-width:640px;opacity:.92}
+main{max-width:820px;margin:-36px auto 40px;padding:0 14px}
+.card{background:#fff;border-radius:14px;box-shadow:0 4px 18px rgba(20,40,80,.09);padding:20px 22px;margin-bottom:16px}
+h2{margin:0 0 10px;font-size:21px;color:var(--b)}
+details{background:#fff;border-radius:12px;box-shadow:0 2px 10px rgba(20,40,80,.07);margin-bottom:10px;overflow:hidden}
+summary{cursor:pointer;padding:16px 18px;font-weight:700;font-size:18px;list-style:none;display:flex;gap:10px;align-items:center}
+summary::-webkit-details-marker{display:none}summary::after{content:"＋";margin-left:auto;color:var(--b2)}details[open] summary::after{content:"－"}
+.n{background:var(--b2);color:#fff;border-radius:50%;min-width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;font-size:15px}
+.c{padding:0 18px 16px}.c p{margin:6px 0}.c ul{margin:6px 0;padding-left:22px}.c li{margin:4px 0}
+.tip{background:#e9f7ef;border-left:5px solid var(--ok);padding:10px 12px;border-radius:8px;margin-top:8px}
+.warn{background:var(--w);border-left:5px solid #f0a500;padding:10px 12px;border-radius:8px;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:8px;border-bottom:1px solid #e5eaf0;text-align:left;vertical-align:top}th{background:var(--bg)}
+.btn{display:inline-block;background:var(--ok);color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px}
+dl{margin:0}dt{font-weight:700;margin-top:8px}dd{margin:2px 0 0 0;color:var(--m)}
+footer{text-align:center;color:var(--m);font-size:14px;padding:0 16px 30px}a{color:var(--b2)}
+</style></head><body>
+<header><h1>🧑‍🔧 Guide débutant impression 3D</h1><p>Les bases pour réussir tes premières impressions, sans jargon. Gratuit, en français, à lire en 10 minutes.</p></header>
+<main>
+
+<section class="card"><h2>Comment lire ce guide</h2>
+<p>Chaque point se déplie quand tu appuies dessus. Si tu débutes, lis-les dans l'ordre : <b>la plupart des problèmes viennent des points 1 à 3</b>. Si tu as un souci précis (spaghettis, fils, coins qui se soulèvent), va directement au point qui en parle.</p></section>
+
+<details open><summary><span class="n">1</span>Un plateau propre, c'est la moitié du travail</summary><div class="c">
+<p>La première cause des impressions qui se décollent, c'est un plateau gras. Le simple fait de le toucher avec les doigts suffit à laisser des traces.</p>
+<ul><li>Nettoie le plateau à l'<b>eau chaude avec un peu de liquide vaisselle</b>, rince et sèche bien. Ou passe de l'alcool isopropylique entre deux impressions.</li>
+<li>Après ça, <b>attrape le plateau par les bords</b> seulement.</li>
+<li>Vérifie quel type de plateau tu as (lisse, texturé, PEI…) : certains filaments accrochent mieux sur l'un que sur l'autre. La notice de ton imprimante l'indique.</li></ul>
+<div class="tip">💡 Ta pièce décolle en plein milieu de l'impression ? Avant de changer un réglage, nettoie le plateau et réessaie.</div></div></details>
+
+<details><summary><span class="n">2</span>Regarde ta première couche</summary><div class="c">
+<p>Si la première couche est ratée, tout le reste le sera. Reste devant l'imprimante pendant les premières minutes :</p>
+<ul><li><b>Bonne première couche</b> : des lignes bien écrasées, collées entre elles, sans trous.</li>
+<li><b>Trop haute</b> : des lignes rondes, séparées, qui se décollent facilement → la buse est trop loin du plateau.</li>
+<li><b>Trop basse</b> : surface rugueuse, transparente ou buse qui racle → la buse est trop près.</li></ul>
+<p>Beaucoup d'imprimantes récentes calibrent toutes seules. Sur les autres, il faut régler le nivellement et le « Z-offset » (la hauteur de départ de la buse) en suivant la notice.</p>
+<div class="tip">💡 Imprime un carré d'une seule couche pour vérifier : c'est rapide et ça montre tout de suite le problème.</div></div></details>
+
+<details><summary><span class="n">3</span>Commence avec le bon filament : le PLA</summary><div class="c">
+<table><tr><th>Filament</th><th>Pour qui / pour quoi</th><th>Difficulté</th></tr>
+<tr><td><b>PLA</b></td><td>Le plus simple. Déco, figurines, objets du quotidien. Craint la chaleur (voiture en plein soleil).</td><td>⭐ Facile</td></tr>
+<tr><td><b>PETG</b></td><td>Plus solide et plus résistant à la chaleur que le PLA. Pièces utiles, extérieur abrité.</td><td>⭐⭐ Moyen (fait plus de fils)</td></tr>
+<tr><td><b>TPU</b></td><td>Souple, comme du caoutchouc. Coques, joints, pneus.</td><td>⭐⭐⭐ Imprimer lentement</td></tr>
+<tr><td><b>ABS / ASA</b></td><td>Résistants à la chaleur, l'ASA aussi aux UV. Pièces techniques, extérieur.</td><td>⭐⭐⭐ Imprimante fermée et pièce aérée</td></tr></table>
+<div class="tip">💡 Garde le PLA tant que tes impressions ne sont pas régulières. Change de matière quand tu maîtrises les bases, pas avant.</div></div></details>
+
+<details><summary><span class="n">4</span>Utilise les profils tout prêts du slicer</summary><div class="c">
+<p>Le <b>slicer</b> (Bambu Studio, Orca Slicer, PrusaSlicer, Cura…) transforme ton modèle 3D en instructions pour l'imprimante. Il propose des profils déjà réglés pour ton imprimante et ton filament.</p>
+<ul><li>Choisis le profil de <b>ton imprimante</b> et de <b>ta marque de filament</b> (ou « générique » si elle n'est pas dans la liste).</li>
+<li>Au début, ne change qu'<b>un seul réglage à la fois</b>. Sinon tu ne sauras jamais lequel a réglé (ou causé) le problème.</li>
+<li>Les réglages à connaître en premier : hauteur de couche, remplissage (%), supports, bordure (« brim »).</li></ul></div></details>
+
+<details><summary><span class="n">5</span>Bien orienter la pièce et les supports</summary><div class="c">
+<p>L'imprimante pose chaque couche sur la précédente. Elle ne peut pas imprimer dans le vide.</p>
+<ul><li>Une pente jusqu'à environ <b>45°</b> s'imprime en général sans support. Au-delà, ou pour un plafond, il faut des supports.</li>
+<li>Avant d'ajouter des supports, essaie de <b>tourner la pièce</b> : posée sur sa face la plus large et la plus plate, elle tient mieux et demande souvent moins de supports.</li>
+<li>Une pièce haute et fine tient mal : ajoute une bordure (brim) ou couche-la si c'est possible.</li></ul></div></details>
+
+<details><summary><span class="n">6</span>« Mon imprimante fait des spaghettis » 🍝</summary><div class="c">
+<p>Un tas de filament emmêlé veut dire que la pièce s'est <b>décollée ou renversée</b>, et que l'imprimante a continué à imprimer dans le vide.</p>
+<ul><li>Nettoie le plateau (point 1) et vérifie la première couche (point 2).</li>
+<li>Ajoute une <b>bordure (brim)</b> pour agrandir la surface collée.</li>
+<li>Vérifie l'orientation et les supports (point 5).</li>
+<li>Si ça arrive tard dans l'impression, la buse a peut-être accroché la pièce : regarde si le haut de la pièce se soulève (point 8).</li></ul></div></details>
+
+<details><summary><span class="n">7</span>Des fils partout (stringing)</summary><div class="c">
+<p>De fins fils, comme des toiles d'araignée, entre les parties de la pièce.</p>
+<ul><li>Le filament a peut-être pris l'<b>humidité</b> : c'est la cause la plus fréquente, surtout avec le PETG et le TPU (point 9).</li>
+<li>La température est peut-être un peu trop haute : baisse de 5 °C et compare.</li>
+<li>Les réglages de « rétraction » jouent aussi, mais commence par les deux points précédents.</li></ul>
+<div class="tip">💡 Les petits fils restants s'enlèvent avec un coup rapide de briquet ou de décapeur thermique, à bonne distance.</div></div></details>
+
+<details><summary><span class="n">8</span>Les coins qui se soulèvent (warping)</summary><div class="c">
+<p>En refroidissant, le plastique se rétracte et tire sur les coins, qui se décollent du plateau.</p>
+<ul><li>Plateau propre et première couche bien écrasée (points 1 et 2).</li>
+<li>Ajoute une <b>bordure (brim)</b>.</li>
+<li>Évite les <b>courants d'air</b> : fenêtre ouverte, ventilateur, pièce froide.</li>
+<li>Utilise la température de plateau conseillée pour ton filament.</li></ul></div></details>
+
+<details><summary><span class="n">9</span>Garde ton filament au sec</summary><div class="c">
+<p>Beaucoup de filaments absorbent l'humidité de l'air. Un filament humide crépite, fait des bulles et des fils, et donne des pièces fragiles.</p>
+<ul><li>Range les bobines entamées dans une <b>boîte ou un sac hermétique avec des sachets déshydratants</b>.</li>
+<li>Si un filament fait des fils ou crépite, <b>sèche-le</b> : dans un sécheur à filament, ou selon la méthode conseillée par le fabricant.</li></ul>
+<div class="warn">⚠️ Ne sèche pas un filament au four de cuisine sans connaître précisément la bonne température : le PLA se ramollit vite et la bobine peut se déformer.</div></div></details>
+
+<details><summary><span class="n">10</span>Sécurité : les bons réflexes</summary><div class="c">
+<ul><li>La <b>buse et le plateau sont brûlants</b> : ne les touche jamais pendant et juste après une impression.</li>
+<li>Au début, <b>ne laisse pas l'imprimante tourner sans surveillance</b>, et jamais la nuit tant que tu n'as pas confiance.</li>
+<li>Imprime dans une <b>pièce aérée</b>, surtout avec l'ABS et l'ASA, et pas dans une chambre où l'on dort.</li>
+<li>Garde les enfants et les animaux loin de l'imprimante en marche.</li></ul></div></details>
+
+<section class="card"><h2>📚 Petit vocabulaire</h2><dl>
+<dt>Slicer</dt><dd>Logiciel qui découpe le modèle en couches et prépare le fichier pour l'imprimante.</dd>
+<dt>Buse</dt><dd>La petite pièce chaude par où sort le filament fondu.</dd>
+<dt>Remplissage</dt><dd>La part de l'intérieur de la pièce qui est remplie (souvent 10 à 20 %).</dd>
+<dt>Parois</dt><dd>Les contours extérieurs de la pièce. Plus de parois = pièce plus solide.</dd>
+<dt>Brim (bordure)</dt><dd>Une fine collerette autour de la pièce pour qu'elle colle mieux. Elle s'enlève après.</dd>
+<dt>Raft (radeau)</dt><dd>Un socle imprimé sous la pièce. Utile sur les plateaux difficiles, mais consomme du filament.</dd>
+<dt>Fichier tranché</dt><dd>Le fichier prêt à imprimer (.gcode ou .gcode.3mf), qui contient le temps et le poids exacts.</dd></dl></section>
+
+<section class="card"><h2>🔎 Où trouver des modèles</h2>
+<p>Les grands sites gratuits : <b>MakerWorld</b>, <b>Printables</b> et <b>Thingiverse</b>. Ils proposent des milliers de modèles déjà testés par d'autres.</p>
+<div class="warn">⚠️ <b>Tu veux vendre tes impressions ?</b> Regarde la licence de chaque modèle. Beaucoup interdisent l'usage commercial : sans l'accord de l'auteur, tu ne peux pas vendre les objets imprimés avec ce modèle.</div></section>
+
+<section class="card" style="text-align:center"><h2>💶 Tu veux vendre ou faire des cadeaux ?</h2>
+<p>Pour savoir combien te coûte vraiment une impression (filament, électricité, usure de la machine, ton temps), essaie le <b>Calculateur 3D TEILlab</b>, gratuit, en français et hors ligne.</p>
+<a class="btn" href="./">📥 Découvrir le calculateur</a></section>
+
+</main>
+<footer>Guide gratuit proposé par TEILlab · Côme Teillard · Une question ? Pose-la en commentaire sur Facebook, j'y réponds.</footer>
+</body></html>
