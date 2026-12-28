@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<!-- © 2026 TEILlab, Côme Teillard. Tous droits réservés. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gagner ses premiers euros avec son imprimante 3D</title>
+<meta name="description" content="Guide interactif gratuit : diagnostic, piste conseillée, quiz juridique, simulateur honnête et plan de 7 jours. Sans compte.">
+<meta name="author" content="Côme Teillard, TEILlab">
+<meta name="copyright" content="© 2026 TEILlab, Côme Teillard. Tous droits réservés.">
+<meta name="theme-color" content="#1d4f91">
+<link rel="canonical" href="https://cdechazelles71-wq.github.io/calculateur3d-teillab/premiers-euros/">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="evite" href="#contenu">Aller au contenu</a>
+<header class="barre">
+<a class="marque" href="#accueil"><b>TEILlab</b><span>Premiers euros en 3D</span></a>
+<a class="lien-pro" href="#pro"><svg class="ico" aria-hidden="true"><use href="#i-cadenas"/></svg>PRO</a>
+</header>
+<nav class="etapes" id="etapes" aria-label="Étapes du guide" hidden></nav>
+<main id="contenu">
+<noscript><div class="carte">Ce guide interactif a besoin de JavaScript pour fonctionner.</div></noscript>
+<section class="vue" id="v-accueil">
+<div class="hero"><div class="hero-in">
+<div class="hero-txt">
+<h1 tabindex="-1">Gagner ses premiers euros avec son imprimante 3D</h1>
+<p>Tu possèdes une imprimante 3D ? Découvre comment transformer tes compétences et ton matériel en une première activité, à ton rythme et sans partir dans tous les sens.</p>
+<div class="actions"><a class="btn vert grand" id="go" href="#profil">Commencer avec Bobi</a></div>
+<p class="petit">Gratuit, sans compte, environ 5 minutes.</p>
+</div>
+<div class="hero-robot"><div class="bulle" id="bulle-accueil">Salut, moi c’est Bobi. Je suis à moitié robot, à moitié bobine. On regarde ensemble ce que tu peux faire de ta machine ?</div><div data-bobi="clin"></div></div>
+</div></div>
+<div class="page">
+<div class="carte">
+<h2>Ce que tu auras en repartant</h2>
+<ol class="promesses">
+<li><b>Une piste à ton image</b><span>Six questions, une recommandation expliquée et deux autres idées.</span></li>
+<li><b>Les règles à connaître</b><span>Huit situations concrètes : licences, marques, jouets, déclaration.</span></li>
+<li><b>Des chiffres honnêtes</b><span>Ce qu’il reste sur une vente, une fois tout payé.</span></li>
+<li><b>Un plan de 7 jours</b><span>Des actions courtes à cocher, gardées sur ton appareil.</span></li>
+</ol>
+</div>
+<div class="carte avert"><h2>Avant de commencer</h2><p data-avert></p></div>
+</div>
+</section>
+<div class="guide page" id="guide" hidden>
+<aside class="compagnon"><div id="bobi"></div><div class="bulle" id="bulle" role="status" aria-live="polite"></div></aside>
+<div class="zone">
+<section class="vue" id="v-profil"></section>
+<section class="vue" id="v-piste"></section>
+<section class="vue" id="v-droits"></section>
+<section class="vue" id="v-prix">
+<h1 tabindex="-1">Combien il te reste vraiment ?</h1>
+<p class="chapo">Change une valeur, tout se recalcule. Les chiffres de départ sont <b>des exemples</b> : remplace-les par les tiens.</p>
+<div class="bascule" role="group" aria-label="Mode du simulateur"><button type="button" id="m-simple" aria-pressed="true">Simplifié</button><button type="button" id="m-detail" aria-pressed="false">Détaillé</button></div>
+<p class="petit" id="sim-exemple"></p>
+<a class="mini" id="mini" href="#sim-res"></a>
+<div class="simu">
+<form class="carte" id="sim-form" autocomplete="off"></form>
+<div class="carte resultat" id="sim-res"></div>
+</div>
+<div class="carte" id="objectif">
+<h2>Ton objectif du mois</h2>
+<p>Combien voudrais-tu qu’il te <b>reste</b> chaque mois, avant impôt sur le revenu ?</p>
+<div class="obj-champ"><div class="champ"><label for="s-objectif">Objectif mensuel</label><div class="unite"><input id="s-objectif" inputmode="decimal"><span>€ par mois</span></div></div><div class="puces" id="obj-puces"></div></div>
+<div id="obj-res" aria-live="polite"></div>
+</div>
+<details class="carte pli"><summary>Les hypothèses et les sources du calcul</summary><div id="sim-hyp"></div></details>
+<div class="suite"><a class="btn vert grand" href="#plan">Passer à mon plan de 7 jours</a></div>
+</section>
+<section class="vue" id="v-plan"></section>
+</div>
+</div>
+<section class="vue page" id="v-pro">
+<div class="pro-tete"><div data-bobi="clin"></div><div><h1 tabindex="-1">La suite arrive : l’espace PRO</h1><p>La version gratuite t’amène à ton premier prototype et à ton premier prix. L’espace PRO ira plus loin, du jour 8 au suivi de tes ventes. Il est en préparation.</p><p class="etiq"><svg class="ico" aria-hidden="true"><use href="#i-cadenas"/></svg>Contenu PRO bientôt disponible</p></div></div>
+<ul class="pro-liste" id="pro-liste"></ul>
+<div class="carte centre"><button class="btn grand" type="button" disabled>Bientôt disponible</button><p class="petit">Aucun paiement n’est possible pour le moment. Le contenu et le prix seront annoncés à l’ouverture.</p><p><a href="#accueil">Revenir au guide gratuit</a></p></div>
+</section>
+</main>
+<footer>
+<div class="page">
+<p class="avert-pied" data-avert></p>
+<p>Les règles présentées concernent la France. Elles sont générales et ne remplacent pas l’avis d’un professionnel sur ta situation.</p>
+<details class="pli"><summary>Toutes les sources, avec leurs dates</summary><ul class="sources" id="toutes-sources"></ul></details>
+<p>À lire aussi : <a href="https://cdechazelles71-wq.github.io/calculateur3d-teillab/guide-debutant.html" target="_blank" rel="noopener">le guide débutant gratuit</a> et <a href="https://cdechazelles71-wq.github.io/calculateur3d-teillab/" target="_blank" rel="noopener">le Calculateur 3D</a> (sur ordinateur).</p>
+<p>Tes réponses restent dans ce navigateur, sur cet appareil. Rien n’est envoyé. <button class="lien" type="button" id="effacer">Tout effacer</button></p>
+<p><b>© 2026 TEILlab, Côme Teillard. Tous droits réservés.</b> Copie, revente et réutilisation des textes, du robot ou du code interdites sans accord écrit. Contact : <a href="mailto:comedecha71@gmail.com">comedecha71@gmail.com</a></p>
+</div>
+</footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-cadenas" viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="4" y="11" width="16" height="10" rx="2.500" fill="currentColor"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 13l5 5 9-11" fill="none" stroke="currentColor" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<script src="app.js"></script></body>
+</html>
